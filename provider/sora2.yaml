@@ -2,17 +2,17 @@
 credentials_for_provider:
   api_key:
     help:
-      en_US: Get your 302.AI API key from https://302.ai. You need to create an account and get the access token.
-      zh_CN: 从 302.AI 平台获取您的 API Key。您需要创建账户并获取访问令牌。
+      en_US: Get your JXINCM API key from https://api.jxincm.cn. You need to create an account and get the access token.
+      zh_CN: 从聚芯映画平台获取您的 API Key。您需要创建账户并获取访问令牌。
     label:
-      en_US: 302.AI API Key
-      zh_CN: 302.AI API Key
+      en_US: JXINCM API Key
+      zh_CN: 聚芯映画 API Key
     placeholder:
-      en_US: Please input your 302.AI API Key (sk-xxxxxx)
-      zh_CN: 请输入您的 302.AI API Key (sk-xxxxxx)
+      en_US: Please input your JXINCM API Key (sk-xxxxxx)
+      zh_CN: 请输入您的聚芯映画 API Key (sk-xxxxxx)
     required: true
     type: secret-input
-    url: https://302.ai
+    url: https://api.jxincm.cn
 
 # 扩展配置
 extra:
@@ -23,8 +23,8 @@ extra:
 identity:
   author: wwwzhouhui
   description:
-    en_US: 302.AI Sora-2 video generation service integration
-    zh_CN: 302.AI Sora-2 视频生成服务集成
+    en_US: JXINCM Sora-2 video generation service integration
+    zh_CN: 聚芯映画 Sora-2 视频生成服务集成
   icon: icon.svg
   label:
     en_US: Sora2 AI

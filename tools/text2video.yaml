@@ -1,9 +1,9 @@
 # 工具描述
 description:
   human:
-    en_US: Generate high-quality videos from text prompts using 302.AI Sora-2 AI model. Support various video styles and detailed scene descriptions.
-    zh_Hans: 使用 302.AI Sora-2 AI 模型从文本提示生成高质量视频。支持各种视频风格和详细场景描述。
-  llm: This tool generates high-quality videos from text descriptions using 302.AI Sora-2 model. It supports detailed prompts and can create various styles of videos with real-time progress tracking.
+    en_US: Generate high-quality videos from text prompts using JXINCM Sora-2 AI model. Support various video styles and detailed scene descriptions.
+    zh_Hans: 使用聚芯映画 Sora-2 AI 模型从文本提示生成高质量视频。支持各种视频风格和详细场景描述。
+  llm: This tool generates high-quality videos from text descriptions using JXINCM Sora-2 model. It supports detailed prompts and can create various styles of videos with real-time progress tracking.
 
 # 扩展配置
 extra:
@@ -35,8 +35,8 @@ parameters:
 
 - form: form
   human_description:
-    en_US: Video orientation format. Landscape (16:9) is suitable for computer viewing, portrait for mobile devices.
-    zh_Hans: 视频方向格式。横屏(16:9)适合电脑观看,竖屏适合移动设备。
+    en_US: Video orientation. Choose portrait (vertical) or landscape (horizontal).
+    zh_Hans: 视频方向。选择竖屏或横屏。
   label:
     en_US: Orientation
     zh_Hans: 视频方向
@@ -44,12 +44,121 @@ parameters:
   type: select
   options:
   - label:
-      en_US: Landscape (16:9)
-      zh_Hans: 横屏 (16:9)
-    value: "landscape"
-  - label:
-      en_US: Portrait (9:16)
-      zh_Hans: 竖屏 (9:16)
+      en_US: Portrait (Vertical)
+      zh_Hans: 竖屏
     value: "portrait"
-  default: "landscape"
+  - label:
+      en_US: Landscape (Horizontal)
+      zh_Hans: 横屏
+    value: "landscape"
+  default: "portrait"
+  required: true
+
+- form: form
+  human_description:
+    en_US: Video size quality. Larger size provides higher quality output.
+    zh_Hans: 视频尺寸质量。较大的尺寸提供更高质量的输出。
+  label:
+    en_US: Size
+    zh_Hans: 尺寸
+  name: size
+  type: select
+  options:
+  - label:
+      en_US: Large (High Quality)
+      zh_Hans: 大尺寸（高质量）
+    value: "large"
+  default: "large"
+  required: true
+
+- form: form
+  human_description:
+    en_US: AI model to use. sora-2 is standard quality, sora-2-pro provides higher quality output.
+    zh_Hans: 使用的AI模型。sora-2 为标准质量,sora-2-pro 提供更高质量输出。
+  label:
+    en_US: Model
+    zh_Hans: 模型
+  name: model
+  type: select
+  options:
+  - label:
+      en_US: Sora 2 (Standard)
+      zh_Hans: Sora 2 (标准版)
+    value: "sora-2"
+  - label:
+      en_US: Sora 2 Pro (High Quality)
+      zh_Hans: Sora 2 Pro (高质量版)
+    value: "sora-2-pro"
+  default: "sora-2"
+  required: false
+
+- form: form
+  human_description:
+    en_US: Video duration in seconds. Fixed at 15 seconds for JXINCM Sora-2 API.
+    zh_Hans: 视频时长(秒)。聚芯映画 Sora-2 API 固定为15秒。
+  label:
+    en_US: Duration (seconds)
+    zh_Hans: 时长(秒)
+  name: duration
+  type: select
+  options:
+  - label:
+      en_US: 15 seconds
+      zh_Hans: 15秒
+    value: 15
+  default: 15
+  required: true
+
+- form: form
+  human_description:
+    en_US: Whether to add watermark to the generated video.
+    zh_Hans: 是否在生成的视频中添加水印。
+  label:
+    en_US: Watermark
+    zh_Hans: 水印
+  name: watermark
+  type: select
+  options:
+  - label:
+      en_US: "No Watermark"
+      zh_Hans: 无水印
+    value: false
+  - label:
+      en_US: "Add Watermark"
+      zh_Hans: 添加水印
+    value: true
+  default: false
+  required: false
+
+- form: form
+  human_description:
+    en_US: Whether to make the video private or public.
+    zh_Hans: 视频是否设置为私密。
+  label:
+    en_US: Private
+    zh_Hans: 私密设置
+  name: private
+  type: select
+  options:
+  - label:
+      en_US: "Public"
+      zh_Hans: 公开
+    value: false
+  - label:
+      en_US: "Private"
+      zh_Hans: 私密
+    value: true
+  default: true
+  required: false
+
+- form: llm
+  human_description:
+    en_US: Optional image URLs for image-to-video generation. Enter one or multiple image URLs (separated by comma or newline). Leave empty for text-to-video mode. Images resolution should match the output video resolution.
+    zh_Hans: 可选的图片URL用于图生视频。输入一个或多个图片URL（用逗号或换行分隔）。留空则为文生视频模式。图片分辨率应与输出视频分辨率一致。
+  label:
+    en_US: Image URLs (Optional)
+    zh_Hans: 图片URL（可选）
+  llm_description: Optional image URLs for image-to-video generation. Provide one or more image URLs separated by comma or newline. When provided, the tool will generate video based on these images with the prompt. Leave empty for pure text-to-video generation.
+  name: image_urls
+  type: string
   required: false

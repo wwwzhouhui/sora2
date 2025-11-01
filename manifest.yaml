@@ -2,12 +2,12 @@
 author: wwwzhouhui
 created_at: '2025-10-02T10:00:00.000000000Z'
 description:
-  en_US: AI text-to-video generation plugin powered by 302.AI Sora-2 model
-  zh_CN: 基于 302.AI Sora-2 模型的 AI 文生视频插件
+  en_US: AI text-to-video generation plugin powered by JXINCM Sora-2 API. Create high-quality videos from text prompts.
+  zh_CN: 基于聚芯映画 Sora-2 API 的 AI 文生视频插件。从文本提示生成高质量视频。
 icon: icon.svg
 label:
-  en_US: Sora2 Text to Video
-  zh_CN: Sora2 文生视频
+  en_US: Sora2 Video Tools
+  zh_CN: Sora2 视频工具
 
 # 元数据配置
 meta:
@@ -16,7 +16,7 @@ meta:
     entrypoint: main
     language: python
     version: '3.12'
-  version: 0.0.1
+  version: 0.0.2
 
 # 插件配置
 name: sora2_text2video
@@ -37,4 +37,4 @@ resource:
 # 标签和类型
 tags: [productivity]
 type: plugin
-version: 0.0.1
+version: 0.0.2
