@@ -616,7 +616,7 @@ This project is licensed under the MIT License.
 
 ## 📦 Release Notes
 
-### 0.0.4 (2025-11-01) 🆕
+### 0.0.2 (2025-11-01) 🆕
 - **API Migration**: Migrated from 302.AI to JXINCM API
 - **Dual Mode Support**: Support both text-to-video and image-to-video modes
 - **Multi-Image Support**: Image-to-video mode supports multiple image URLs
